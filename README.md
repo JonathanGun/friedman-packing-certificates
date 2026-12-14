@@ -1,6 +1,6 @@
 # Friedman packing certificates
 
-Our submissions to [Erich Friedman's Packing Center](https://erich-friedman.github.io/packing/): pack n polygons inside a
+My submissions to [Erich Friedman's Packing Center](https://erich-friedman.github.io/packing/): pack n polygons inside a
 polygon container as small as possible. Each packing comes with a certificate that `check.py` verifies.
 Dates and notes are in [SUBMISSIONS.md](SUBMISSIONS.md).
 
