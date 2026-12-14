@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://jonathangun.github.io/friedman-packing-certificates/">
+<meta name="author" content="Jonathan Yudi Gunawan">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonathangun.github.io/friedman-packing-certificates/">
+<meta property="og:title" content="Polygons in polygons: certified packings for Erich Friedman's Packing Center">
+<meta property="og:description" content="73 packings of circles and regular polygons in circles and regular polygons, each smaller than the value on Erich Friedman's Packing Center when submitted, with interval-arithmetic certificates and a checker.">
+<meta property="og:image" content="https://jonathangun.github.io/friedman-packing-certificates/packings/octinoct/n48/2026-12-14-friedman.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#151515">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Polygons in polygons: certified packings for Erich Friedman's Packing Center", "description": "73 packings of circles and regular polygons in circles and regular polygons, each smaller than the value on Erich Friedman's Packing Center when submitted, with interval-arithmetic certificates and a checker.", "url": "https://jonathangun.github.io/friedman-packing-certificates/", "creator": {"@type": "Person", "name": "Jonathan Yudi Gunawan", "url": "https://jonathangun.github.io/"}, "isAccessibleForFree": true, "distribution": {"@type": "DataDownload", "contentUrl": "https://github.com/JonathanGun/friedman-packing-certificates", "encodingFormat": "application/json"}}</script>
+<title>Polygons in polygons: certified packings for Erich Friedman's Packing Center</title>
+<meta name="description" content="73 packings of circles and regular polygons in circles and regular polygons, each smaller than the value on Erich Friedman's Packing Center when submitted, with interval-arithmetic certificates and a checker.">
+<style>
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 52rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .back { font-size: .85rem; color: var(--muted); }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 40rem; }
+  .stats { display: flex; flex-wrap: wrap; gap: 2.5rem; margin: 0 0 1rem; }
+  .stats b { display: block; font-size: 1.6rem; font-weight: 600; line-height: 1.2; }
+  .stats span { color: var(--muted); font-size: .85rem; }
+  h2 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 .5rem; }
+  h2 a { text-transform: none; letter-spacing: 0; font-weight: 400; margin-left: .5rem; }
+  p, li { max-width: 40rem; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: .75rem 0; }
+  @media (max-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 8px; display: block; background: #fff; }
+  figcaption { font-size: .82rem; margin-top: .35rem; line-height: 1.35; }
+  figcaption span { color: var(--muted); display: block; font-variant-numeric: tabular-nums; }
+  .j { color: var(--muted); font-size: .75rem; margin-left: .3rem; }
+  .note { color: var(--muted); font-size: .85rem; }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  pre { font-size: .85rem; border: 1px solid var(--line); border-radius: 8px; padding: .75rem 1rem; overflow-x: auto; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  footer a { margin-right: 1rem; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="https://jonathangun.github.io/">← Jonathan Yudi Gunawan</a>
+  <h1>Polygons in polygons</h1>
+  <p class="lede">How small can a triangle, square, pentagon, hexagon, octagon or circle be and still hold n copies of another one?
+    <a href="https://erich-friedman.github.io/packing/">Erich Friedman's Packing Center</a> keeps the best known answers.
+    These packings were each smaller than his value on the day we sent them to him, and each comes with a certificate that a short
+    script checks in exact interval arithmetic. Most were found on <a href="https://polypack.fly.dev">PolyPack</a>.</p>
+  <div class="stats">
+    <div><b>73</b><span>packings</span></div>
+    <div><b>22</b><span>of Friedman's pages</span></div>
+    <div><b>2026-12-14</b><span>last sent to Friedman</span></div>
+  </div>
+  <p class="note">Records move on: Friedman's page and PolyPack have the current best. A certificate stays true either way, as an upper bound,
+    so every packing here is kept with the date it was sent. Click a picture for its contact map; the numbers are our proven size
+    and Friedman's value then.</p>
+<h2>Circles in a hexagon <a href="https://erich-friedman.github.io/packing/cirinhex/">Friedman's page</a></h2>
+<div class="grid">
+<figure><a href="packings/cirinhex/n22/2026-12-14-contacts.png"><img src="packings/cirinhex/n22/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="22 circles in a hexagon"></a><figcaption>n = 22 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/cirinhex/n22/2026-12-14.json">json</a><span>2.97587490 &lt; 2.975875+</span><span>1.0e-07 smaller</span></figcaption></figure>
+</div>
+<h2>Hexagons in a circle <a href="https://erich-friedman.github.io/packing/hexincir/">Friedman's page</a></h2>
+<div class="grid">
+<figure><a href="packings/hexincir/n29/2026-12-14-contacts.png"><img src="packings/hexincir/n29/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="29 hexagons in a circle"></a><figcaption>n = 29 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/hexincir/n29/2026-12-14.json">json</a><span>5.5135697 &lt; 5.51357+</span><span>3.6e-07 smaller</span></figcaption></figure>
+<figure><a href="packings/hexincir/n43/2026-12-14-contacts.png"><img src="packings/hexincir/n43/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="43 hexagons in a circle"></a><figcaption>n = 43 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/hexincir/n43/2026-12-14.json">json</a><span>6.6175297 &lt; 6.61753+</span><span>3.4e-07 smaller</span></figcaption></figure>
+<figure><a href="packings/hexincir/n47/2026-12-14-contacts.png"><img src="packings/hexincir/n47/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="47 hexagons in a circle"></a><figcaption>n = 47 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/hexincir/n47/2026-12-14.json">json</a><span>6.9103080 &lt; 6.91069+</span><span>3.8e-04 smaller</span></figcaption></figure>
+<figure><a href="packings/hexincir/n49/2026-12-14-contacts.png"><img src="packings/hexincir/n49/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="49 hexagons in a circle"></a><figcaption>n = 49 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/hexincir/n49/2026-12-14.json">json</a><span>7.0420593 &lt; 7.04206+</span><span>7.7e-07 smaller</span></figcaption></figure>
+</div>
+<h2>Hexagons in a hexagon <a href="https://erich-friedman.github.io/packing/hexinhex/">Friedman's page</a></h2>
+<div class="grid">
+<figure><a href="packings/hexinhex/n29/2026-12-14-contacts.png"><img src="packings/hexinhex/n29/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="29 hexagons in a hexagon"></a><figcaption>n = 29 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/hexinhex/n29/2026-12-14.json">json</a><span>5.9989395 &lt; 5.99894+</span><span>5.4e-07 smaller</span></figcaption></figure>
+<figure><a href="packings/hexinhex/n50/2026-12-14-contacts.png"><img src="packings/hexinhex/n50/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="50 hexagons in a hexagon"></a><figcaption>n = 50 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/hexinhex/n50/2026-12-14.json">json</a><span>7.7182991 &lt; 7.71830+</span><span>9.8e-07 smaller</span></figcaption></figure>
+</div>
+<h2>Hexagons in a square <a href="https://erich-friedman.github.io/packing/hexinsqu/">Friedman's page</a></h2>
+<div class="grid">
+<figure><a href="packings/hexinsqu/n36/2026-12-14-contacts.png"><img src="packings/hexinsqu/n36/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="36 hexagons in a square"></a><figcaption>n = 36 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/hexinsqu/n36/2026-12-14.json">json</a><span>10.7624003 &lt; 10.76836+</span><span>6.0e-03 smaller</span></figcaption></figure>
+<figure><a href="packings/hexinsqu/n46/2026-12-14-contacts.png"><img src="packings/hexinsqu/n46/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="46 hexagons in a square"></a><figcaption>n = 46 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/hexinsqu/n46/2026-12-14.json">json</a><span>12.0369971 &lt; 12.03926+</span><span>2.3e-03 smaller</span></figcaption></figure>
+<figure><a href="packings/hexinsqu/n49/2026-12-14-contacts.png"><img src="packings/hexinsqu/n49/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="49 hexagons in a square"></a><figcaption>n = 49 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/hexinsqu/n49/2026-12-14.json">json</a><span>12.3467876 &lt; 12.34679+</span><span>2.5e-06 smaller</span></figcaption></figure>
+</div>
+<h2>Hexagons in a triangle <a href="https://erich-friedman.github.io/packing/hexintri/">Friedman's page</a></h2>
+<div class="grid">
+<figure><a href="packings/hexintri/n47/2026-12-14-contacts.png"><img src="packings/hexintri/n47/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="47 hexagons in a triangle"></a><figcaption>n = 47 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/hexintri/n47/2026-12-14.json">json</a><span>18.4170196 &lt; 18.41702+</span><span>4.8e-07 smaller</span></figcaption></figure>
+</div>
+<h2>Hexagons in an octagon <a href="https://erich-friedman.github.io/packing/hexinoct/">Friedman's page</a></h2>
+<div class="grid">
+<figure><a href="packings/hexinoct/n37/2026-12-14-contacts.png"><img src="packings/hexinoct/n37/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="37 hexagons in an octagon"></a><figcaption>n = 37 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/hexinoct/n37/2026-12-14.json">json</a><span>4.9671399 &lt; 4.96714+</span><span>1.0e-07 smaller</span></figcaption></figure>
+<figure><a href="packings/hexinoct/n39/2026-12-14-contacts.png"><img src="packings/hexinoct/n39/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="39 hexagons in an octagon"></a><figcaption>n = 39 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/hexinoct/n39/2026-12-14.json">json</a><span>5.06730994 &lt; 5.06731+</span><span>6.1e-08 smaller</span></figcaption></figure>
+</div>
+<h2>Octagons in a circle <a href="https://erich-friedman.github.io/packing/octincir/">Friedman's page</a></h2>
+<div class="grid">
+<figure><a href="packings/octincir/n43/2026-12-14-contacts.png"><img src="packings/octincir/n43/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="43 octagons in a circle"></a><figcaption>n = 43 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octincir/n43/2026-12-14.json">json</a><span>9.1867480 &lt; 9.18675+</span><span>2.0e-06 smaller</span></figcaption></figure>
+<figure><a href="packings/octincir/n45/2026-12-14-contacts.png"><img src="packings/octincir/n45/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="45 octagons in a circle"></a><figcaption>n = 45 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octincir/n45/2026-12-14.json">json</a><span>9.35081993 &lt; 9.35082+</span><span>7.3e-08 smaller</span></figcaption></figure>
+<figure><a href="packings/octincir/n46/2026-12-14-contacts.png"><img src="packings/octincir/n46/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="46 octagons in a circle"></a><figcaption>n = 46 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octincir/n46/2026-12-14.json">json</a><span>9.4683538 &lt; 9.46857+</span><span>2.2e-04 smaller</span></figcaption></figure>
+<figure><a href="packings/octincir/n47/2026-12-14-contacts.png"><img src="packings/octincir/n47/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="47 octagons in a circle"></a><figcaption>n = 47 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octincir/n47/2026-12-14.json">json</a><span>9.5600993 &lt; 9.56022+</span><span>1.2e-04 smaller</span></figcaption></figure>
+<figure><a href="packings/octincir/n50/2026-12-14-contacts.png"><img src="packings/octincir/n50/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="50 octagons in a circle"></a><figcaption>n = 50 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octincir/n50/2026-12-14.json">json</a><span>9.7968106 &lt; 9.79711+</span><span>3.0e-04 smaller</span></figcaption></figure>
+</div>
+<h2>Octagons in a hexagon <a href="https://erich-friedman.github.io/packing/octinhex/">Friedman's page</a></h2>
+<div class="grid">
+<figure><a href="packings/octinhex/n28/2026-12-14-contacts.png"><img src="packings/octinhex/n28/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="28 octagons in a hexagon"></a><figcaption>n = 28 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octinhex/n28/2026-12-14.json">json</a><span>8.1411782 &lt; 8.14118+</span><span>1.9e-06 smaller</span></figcaption></figure>
+<figure><a href="packings/octinhex/n31/2026-12-14-contacts.png"><img src="packings/octinhex/n31/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="31 octagons in a hexagon"></a><figcaption>n = 31 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octinhex/n31/2026-12-14.json">json</a><span>8.5544792 &lt; 8.55448+</span><span>8.8e-07 smaller</span></figcaption></figure>
+<figure><a href="packings/octinhex/n32/2026-12-14-contacts.png"><img src="packings/octinhex/n32/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="32 octagons in a hexagon"></a><figcaption>n = 32 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octinhex/n32/2026-12-14.json">json</a><span>8.6366885 &lt; 8.63669+</span><span>1.6e-06 smaller</span></figcaption></figure>
+<figure><a href="packings/octinhex/n34/2026-12-14-contacts.png"><img src="packings/octinhex/n34/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="34 octagons in a hexagon"></a><figcaption>n = 34 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octinhex/n34/2026-12-14.json">json</a><span>8.7933797 &lt; 8.79338+</span><span>3.7e-07 smaller</span></figcaption></figure>
+<figure><a href="packings/octinhex/n39/2026-12-14-contacts.png"><img src="packings/octinhex/n39/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="39 octagons in a hexagon"></a><figcaption>n = 39 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octinhex/n39/2026-12-14.json">json</a><span>9.5016886 &lt; 9.50169+</span><span>1.4e-06 smaller</span></figcaption></figure>
+<figure><a href="packings/octinhex/n44/2026-12-14-contacts.png"><img src="packings/octinhex/n44/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="44 octagons in a hexagon"></a><figcaption>n = 44 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octinhex/n44/2026-12-14.json">json</a><span>9.9969215 &lt; 9.99712+</span><span>2.0e-04 smaller</span></figcaption></figure>
+<figure><a href="packings/octinhex/n45/2026-12-14-contacts.png"><img src="packings/octinhex/n45/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="45 octagons in a hexagon"></a><figcaption>n = 45 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octinhex/n45/2026-12-14.json">json</a><span>10.1873037 &lt; 10.18798+</span><span>6.8e-04 smaller</span></figcaption></figure>
+<figure><a href="packings/octinhex/n47/2026-12-14-contacts.png"><img src="packings/octinhex/n47/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="47 octagons in a hexagon"></a><figcaption>n = 47 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octinhex/n47/2026-12-14.json">json</a><span>10.3272332 &lt; 10.32874+</span><span>1.5e-03 smaller</span></figcaption></figure>
+<figure><a href="packings/octinhex/n50/2026-12-14-contacts.png"><img src="packings/octinhex/n50/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="50 octagons in a hexagon"></a><figcaption>n = 50 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octinhex/n50/2026-12-14.json">json</a><span>10.6665690 &lt; 10.66657+</span><span>1.1e-06 smaller</span></figcaption></figure>
+</div>
+<h2>Octagons in a pentagon <a href="https://erich-friedman.github.io/packing/octinpen/">Friedman's page</a></h2>
+<div class="grid">
+<figure><a href="packings/octinpen/n28/2026-12-14-contacts.png"><img src="packings/octinpen/n28/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="28 octagons in a pentagon"></a><figcaption>n = 28 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octinpen/n28/2026-12-14.json">json</a><span>9.9708594 &lt; 9.97086+</span><span>6.9e-07 smaller</span></figcaption></figure>
+<figure><a href="packings/octinpen/n36/2026-12-14-contacts.png"><img src="packings/octinpen/n36/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="36 octagons in a pentagon"></a><figcaption>n = 36 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octinpen/n36/2026-12-14.json">json</a><span>11.28692996 &lt; 11.28693+</span><span>4.9e-08 smaller</span></figcaption></figure>
+<figure><a href="packings/octinpen/n37/2026-12-14-contacts.png"><img src="packings/octinpen/n37/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="37 octagons in a pentagon"></a><figcaption>n = 37 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octinpen/n37/2026-12-14.json">json</a><span>11.4268393 &lt; 11.42684+</span><span>7.2e-07 smaller</span></figcaption></figure>
+<figure><a href="packings/octinpen/n45/2026-12-14-contacts.png"><img src="packings/octinpen/n45/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="45 octagons in a pentagon"></a><figcaption>n = 45 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octinpen/n45/2026-12-14.json">json</a><span>12.5069783 &lt; 12.50698+</span><span>1.7e-06 smaller</span></figcaption></figure>
+<figure><a href="packings/octinpen/n46/2026-12-14-contacts.png"><img src="packings/octinpen/n46/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="46 octagons in a pentagon"></a><figcaption>n = 46 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octinpen/n46/2026-12-14.json">json</a><span>12.6503797 &lt; 12.65068+</span><span>3.0e-04 smaller</span></figcaption></figure>
+<figure><a href="packings/octinpen/n47/2026-12-14-contacts.png"><img src="packings/octinpen/n47/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="47 octagons in a pentagon"></a><figcaption>n = 47 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octinpen/n47/2026-12-14.json">json</a><span>12.7614255 &lt; 12.76143+</span><span>4.6e-06 smaller</span></figcaption></figure>
+</div>
+<h2>Octagons in a square <a href="https://erich-friedman.github.io/packing/octinsqu/">Friedman's page</a></h2>
+<div class="grid">
+<figure><a href="packings/octinsqu/n31/2026-12-14-contacts.png"><img src="packings/octinsqu/n31/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="31 octagons in a square"></a><figcaption>n = 31 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octinsqu/n31/2026-12-14.json">json</a><span>13.7332290 &lt; 13.73323+</span><span>1.1e-06 smaller</span></figcaption></figure>
+<figure><a href="packings/octinsqu/n38/2026-12-14-contacts.png"><img src="packings/octinsqu/n38/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="38 octagons in a square"></a><figcaption>n = 38 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octinsqu/n38/2026-12-14.json">json</a><span>15.1071188 &lt; 15.10712+</span><span>1.2e-06 smaller</span></figcaption></figure>
+<figure><a href="packings/octinsqu/n39/2026-12-14-contacts.png"><img src="packings/octinsqu/n39/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="39 octagons in a square"></a><figcaption>n = 39 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octinsqu/n39/2026-12-14.json">json</a><span>15.2011783 &lt; 15.20118+</span><span>1.7e-06 smaller</span></figcaption></figure>
+<figure><a href="packings/octinsqu/n45/2026-12-14-contacts.png"><img src="packings/octinsqu/n45/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="45 octagons in a square"></a><figcaption>n = 45 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octinsqu/n45/2026-12-14.json">json</a><span>16.3833478 &lt; 16.38335+</span><span>2.3e-06 smaller</span></figcaption></figure>
+<figure><a href="packings/octinsqu/n46/2026-12-14-contacts.png"><img src="packings/octinsqu/n46/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="46 octagons in a square"></a><figcaption>n = 46 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octinsqu/n46/2026-12-14.json">json</a><span>16.4742484 &lt; 16.47425+</span><span>1.6e-06 smaller</span></figcaption></figure>
+</div>
+<h2>Octagons in a triangle <a href="https://erich-friedman.github.io/packing/octintri/">Friedman's page</a></h2>
+<div class="grid">
+<figure><a href="packings/octintri/n18/2026-12-14-contacts.png"><img src="packings/octintri/n18/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="18 octagons in a triangle"></a><figcaption>n = 18 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octintri/n18/2026-12-14.json">json</a><span>16.4091099 &lt; 16.40911+</span><span>1.4e-07 smaller</span></figcaption></figure>
+<figure><a href="packings/octintri/n29/2026-12-14-contacts.png"><img src="packings/octintri/n29/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="29 octagons in a triangle"></a><figcaption>n = 29 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octintri/n29/2026-12-14.json">json</a><span>20.4257679 &lt; 20.42577+</span><span>2.2e-06 smaller</span></figcaption></figure>
+<figure><a href="packings/octintri/n36/2026-12-14-contacts.png"><img src="packings/octintri/n36/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="36 octagons in a triangle"></a><figcaption>n = 36 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octintri/n36/2026-12-14.json">json</a><span>21.7746281 &lt; 21.77463+</span><span>2.0e-06 smaller</span></figcaption></figure>
+<figure><a href="packings/octintri/n38/2026-12-14-contacts.png"><img src="packings/octintri/n38/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="38 octagons in a triangle"></a><figcaption>n = 38 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octintri/n38/2026-12-14.json">json</a><span>23.1742993 &lt; 23.17430+</span><span>7.7e-07 smaller</span></figcaption></figure>
+<figure><a href="packings/octintri/n40/2026-12-14-contacts.png"><img src="packings/octintri/n40/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="40 octagons in a triangle"></a><figcaption>n = 40 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octintri/n40/2026-12-14.json">json</a><span>23.5597010 &lt; 23.55971+</span><span>9.0e-06 smaller</span></figcaption></figure>
+<figure><a href="packings/octintri/n46/2026-12-14-contacts.png"><img src="packings/octintri/n46/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="46 octagons in a triangle"></a><figcaption>n = 46 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octintri/n46/2026-12-14.json">json</a><span>25.2817176 &lt; 25.28172+</span><span>2.5e-06 smaller</span></figcaption></figure>
+<figure><a href="packings/octintri/n50/2026-12-14-contacts.png"><img src="packings/octintri/n50/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="50 octagons in a triangle"></a><figcaption>n = 50 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octintri/n50/2026-12-14.json">json</a><span>26.1421031 &lt; 26.14215+</span><span>4.7e-05 smaller</span></figcaption></figure>
+</div>
+<h2>Octagons in an octagon <a href="https://erich-friedman.github.io/packing/octinoct/">Friedman's page</a></h2>
+<div class="grid">
+<figure><a href="packings/octinoct/n34/2026-12-14-contacts.png"><img src="packings/octinoct/n34/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="34 octagons in an octagon"></a><figcaption>n = 34 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octinoct/n34/2026-12-14.json">json</a><span>6.5675189 &lt; 6.56752+</span><span>1.1e-06 smaller</span></figcaption></figure>
+<figure><a href="packings/octinoct/n48/2026-12-14-contacts.png"><img src="packings/octinoct/n48/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="48 octagons in an octagon"></a><figcaption>n = 48 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/octinoct/n48/2026-12-14.json">json</a><span>7.7246183 &lt; 7.72465+</span><span>3.2e-05 smaller</span></figcaption></figure>
+</div>
+<h2>Pentagons in a circle <a href="https://erich-friedman.github.io/packing/penincir/">Friedman's page</a></h2>
+<div class="grid">
+<figure><a href="packings/penincir/n47/2026-12-14-contacts.png"><img src="packings/penincir/n47/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="47 pentagons in a circle"></a><figcaption>n = 47 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/penincir/n47/2026-12-14.json">json</a><span>5.6778578 &lt; 5.67786+</span><span>2.3e-06 smaller</span></figcaption></figure>
+</div>
+<h2>Pentagons in a square <a href="https://erich-friedman.github.io/packing/peninsqu/">Friedman's page</a></h2>
+<div class="grid">
+<figure><a href="packings/peninsqu/n40/2026-12-14-contacts.png"><img src="packings/peninsqu/n40/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="40 pentagons in a square"></a><figcaption>n = 40 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/peninsqu/n40/2026-12-14.json">json</a><span>9.2737491 &lt; 9.27375+</span><span>9.9e-07 smaller</span></figcaption></figure>
+<figure><a href="packings/peninsqu/n42/2026-12-14-contacts.png"><img src="packings/peninsqu/n42/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="42 pentagons in a square"></a><figcaption>n = 42 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/peninsqu/n42/2026-12-14.json">json</a><span>9.5031890 &lt; 9.50319+</span><span>1.0e-06 smaller</span></figcaption></figure>
+<figure><a href="packings/peninsqu/n44/2026-12-14-contacts.png"><img src="packings/peninsqu/n44/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="44 pentagons in a square"></a><figcaption>n = 44 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/peninsqu/n44/2026-12-14.json">json</a><span>9.7606575 &lt; 9.76066+</span><span>2.6e-06 smaller</span></figcaption></figure>
+<figure><a href="packings/peninsqu/n45/2026-12-14-contacts.png"><img src="packings/peninsqu/n45/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="45 pentagons in a square"></a><figcaption>n = 45 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/peninsqu/n45/2026-12-14.json">json</a><span>9.8510166 &lt; 9.85102+</span><span>3.5e-06 smaller</span></figcaption></figure>
+</div>
+<h2>Pentagons in a triangle <a href="https://erich-friedman.github.io/packing/penintri/">Friedman's page</a></h2>
+<div class="grid">
+<figure><a href="packings/penintri/n26/2026-12-14-contacts.png"><img src="packings/penintri/n26/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="26 pentagons in a triangle"></a><figcaption>n = 26 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/penintri/n26/2026-12-14.json">json</a><span>11.4549599 &lt; 11.45496+</span><span>1.7e-07 smaller</span></figcaption></figure>
+<figure><a href="packings/penintri/n41/2026-12-14-contacts.png"><img src="packings/penintri/n41/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="41 pentagons in a triangle"></a><figcaption>n = 41 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/penintri/n41/2026-12-14.json">json</a><span>14.2379766 &lt; 14.23798+</span><span>3.4e-06 smaller</span></figcaption></figure>
+<figure><a href="packings/penintri/n42/2026-12-14-contacts.png"><img src="packings/penintri/n42/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="42 pentagons in a triangle"></a><figcaption>n = 42 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/penintri/n42/2026-12-14.json">json</a><span>14.3731559 &lt; 14.37320+</span><span>4.4e-05 smaller</span></figcaption></figure>
+<figure><a href="packings/penintri/n43/2026-12-14-contacts.png"><img src="packings/penintri/n43/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="43 pentagons in a triangle"></a><figcaption>n = 43 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/penintri/n43/2026-12-14.json">json</a><span>14.4789795 &lt; 14.47898+</span><span>5.1e-07 smaller</span></figcaption></figure>
+<figure><a href="packings/penintri/n50/2026-12-14-contacts.png"><img src="packings/penintri/n50/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="50 pentagons in a triangle"></a><figcaption>n = 50 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/penintri/n50/2026-12-14.json">json</a><span>15.6603188 &lt; 15.66032+</span><span>1.3e-06 smaller</span></figcaption></figure>
+</div>
+<h2>Squares in a hexagon <a href="https://erich-friedman.github.io/packing/squinhex/">Friedman's page</a></h2>
+<div class="grid">
+<figure><a href="packings/squinhex/n41/2026-12-14-contacts.png"><img src="packings/squinhex/n41/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="41 squares in a hexagon"></a><figcaption>n = 41 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/squinhex/n41/2026-12-14.json">json</a><span>4.3540905 &lt; 4.35410+</span><span>9.6e-06 smaller</span></figcaption></figure>
+<figure><a href="packings/squinhex/n45/2026-12-14-contacts.png"><img src="packings/squinhex/n45/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="45 squares in a hexagon"></a><figcaption>n = 45 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/squinhex/n45/2026-12-14.json">json</a><span>4.5294963 &lt; 4.52969+</span><span>1.9e-04 smaller</span></figcaption></figure>
+<figure><a href="packings/squinhex/n50/2026-12-14-contacts.png"><img src="packings/squinhex/n50/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="50 squares in a hexagon"></a><figcaption>n = 50 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/squinhex/n50/2026-12-14.json">json</a><span>4.7058504 &lt; 4.70693+</span><span>1.1e-03 smaller</span></figcaption></figure>
+</div>
+<h2>Squares in a pentagon <a href="https://erich-friedman.github.io/packing/squinpen/">Friedman's page</a></h2>
+<div class="grid">
+<figure><a href="packings/squinpen/n39/2026-12-14-contacts.png"><img src="packings/squinpen/n39/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="39 squares in a pentagon"></a><figcaption>n = 39 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/squinpen/n39/2026-12-14.json">json</a><span>5.1356178 &lt; 5.13564+</span><span>2.2e-05 smaller</span></figcaption></figure>
+<figure><a href="packings/squinpen/n44/2026-12-14-contacts.png"><img src="packings/squinpen/n44/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="44 squares in a pentagon"></a><figcaption>n = 44 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/squinpen/n44/2026-12-14.json">json</a><span>5.4373194 &lt; 5.43732+</span><span>6.0e-07 smaller</span></figcaption></figure>
+<figure><a href="packings/squinpen/n46/2026-12-14-contacts.png"><img src="packings/squinpen/n46/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="46 squares in a pentagon"></a><figcaption>n = 46 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/squinpen/n46/2026-12-14.json">json</a><span>5.5572194 &lt; 5.55722+</span><span>6.6e-07 smaller</span></figcaption></figure>
+</div>
+<h2>Squares in a triangle <a href="https://erich-friedman.github.io/packing/squintri/">Friedman's page</a></h2>
+<div class="grid">
+<figure><a href="packings/squintri/n44/2026-12-14-contacts.png"><img src="packings/squintri/n44/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="44 squares in a triangle"></a><figcaption>n = 44 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/squintri/n44/2026-12-14.json">json</a><span>10.8870580 &lt; 10.88706+</span><span>2.0e-06 smaller</span></figcaption></figure>
+</div>
+<h2>Squares in an octagon <a href="https://erich-friedman.github.io/packing/squinoct/">Friedman's page</a></h2>
+<div class="grid">
+<figure><a href="packings/squinoct/n36/2026-12-14-contacts.png"><img src="packings/squinoct/n36/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="36 squares in an octagon"></a><figcaption>n = 36 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/squinoct/n36/2026-12-14.json">json</a><span>2.9280287 &lt; 2.92863+</span><span>6.0e-04 smaller</span></figcaption></figure>
+<figure><a href="packings/squinoct/n38/2026-12-14-contacts.png"><img src="packings/squinoct/n38/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="38 squares in an octagon"></a><figcaption>n = 38 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/squinoct/n38/2026-12-14.json">json</a><span>3.0203295 &lt; 3.02033+</span><span>5.9e-07 smaller</span></figcaption></figure>
+</div>
+<h2>Triangles in a pentagon <a href="https://erich-friedman.github.io/packing/triinpen/">Friedman's page</a></h2>
+<div class="grid">
+<figure><a href="packings/triinpen/n43/2026-12-14-contacts.png"><img src="packings/triinpen/n43/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="43 triangles in a pentagon"></a><figcaption>n = 43 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/triinpen/n43/2026-12-14.json">json</a><span>3.4637594 &lt; 3.46376+</span><span>7.0e-07 smaller</span></figcaption></figure>
+</div>
+<h2>Triangles in a triangle <a href="https://erich-friedman.github.io/packing/triintri/">Friedman's page</a></h2>
+<div class="grid">
+<figure><a href="packings/triintri/n50/2026-12-14-contacts.png"><img src="packings/triintri/n50/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="50 triangles in a triangle"></a><figcaption>n = 50 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/triintri/n50/2026-12-14.json">json</a><span>7.3197298 &lt; 7.31973+</span><span>2.2e-07 smaller</span></figcaption></figure>
+</div>
+<h2>Triangles in an octagon <a href="https://erich-friedman.github.io/packing/triinoct/">Friedman's page</a></h2>
+<div class="grid">
+<figure><a href="packings/triinoct/n43/2026-12-14-contacts.png"><img src="packings/triinoct/n43/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="43 triangles in an octagon"></a><figcaption>n = 43 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/triinoct/n43/2026-12-14.json">json</a><span>2.0950646 &lt; 2.09508+</span><span>1.5e-05 smaller</span></figcaption></figure>
+<figure><a href="packings/triinoct/n45/2026-12-14-contacts.png"><img src="packings/triinoct/n45/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="45 triangles in an octagon"></a><figcaption>n = 45 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/triinoct/n45/2026-12-14.json">json</a><span>2.1382998 &lt; 2.13831+</span><span>1.0e-05 smaller</span></figcaption></figure>
+<figure><a href="packings/triinoct/n46/2026-12-14-contacts.png"><img src="packings/triinoct/n46/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="46 triangles in an octagon"></a><figcaption>n = 46 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/triinoct/n46/2026-12-14.json">json</a><span>2.1499709 &lt; 2.15000+</span><span>2.9e-05 smaller</span></figcaption></figure>
+<figure><a href="packings/triinoct/n47/2026-12-14-contacts.png"><img src="packings/triinoct/n47/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="47 triangles in an octagon"></a><figcaption>n = 47 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/triinoct/n47/2026-12-14.json">json</a><span>2.1777862 &lt; 2.17780+</span><span>1.4e-05 smaller</span></figcaption></figure>
+<figure><a href="packings/triinoct/n50/2026-12-14-contacts.png"><img src="packings/triinoct/n50/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="50 triangles in an octagon"></a><figcaption>n = 50 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/triinoct/n50/2026-12-14.json">json</a><span>2.2514394 &lt; 2.25146+</span><span>2.1e-05 smaller</span></figcaption></figure>
+</div>
+  <h2>Check it</h2>
+  <pre>git clone https://github.com/JonathanGun/friedman-packing-certificates
+pip install mpmath
+python check.py</pre>
+  <p class="note">check.py reads every number as an exact decimal and checks, in 160-bit interval arithmetic, that each piece lies in the
+    container and no two overlap. Sizes are for pieces of side 1 (circles of radius 1/2); a circle container gives its radius.
+    Written with Claude.</p>
+  <footer><a href="https://github.com/JonathanGun/friedman-packing-certificates">Repository</a><a href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/SUBMISSIONS.md">Submissions</a><a href="https://erich-friedman.github.io/packing/">Packing Center</a><a href="https://jonathangun.github.io/">Other projects</a></footer>
+</main>
+</body>
+</html>
