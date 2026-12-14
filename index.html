@@ -34,7 +34,7 @@
   .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: .75rem 0; }
   @media (max-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
   figure { margin: 0; }
-  figure img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 8px; display: block; background: #fff; }
+  figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; padding: 4px; border-radius: 8px; display: block; background: #fff; }
   figcaption { font-size: .82rem; margin-top: .35rem; line-height: 1.35; }
   figcaption span { color: var(--muted); display: block; font-variant-numeric: tabular-nums; }
   .j { color: var(--muted); font-size: .75rem; margin-left: .3rem; }
