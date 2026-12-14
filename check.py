@@ -1,4 +1,4 @@
-"""Check every certificate in certificates/ with interval arithmetic (mpmath.iv).
+"""Check certificates with interval arithmetic (mpmath.iv).
 
 A certificate gives a container and n pieces by decimal numbers, read as exact. Pieces are regular N-gons of side 1
 (vertex k of a piece at angle `angle` + pi/2 + 2 pi k / N from its centre) or circles of radius 1/2. A polygon container is a
@@ -8,7 +8,7 @@ the given radius. The check passes when, with every quantity enclosed in an inte
   - no two pieces overlap (touching allowed): two polygons have a separating edge normal, two circles are 1 apart or more.
 So the container side (or radius) in the certificate is a proven upper bound for that problem.
 
-usage: python check.py [certificate.json ...]   (default: all of certificates/)   needs: pip install mpmath
+usage: python check.py [certificate.json ...]   (default: every packings/*/n*/*.json)   needs: pip install mpmath
 """
 import glob, json, sys
 from mpmath import iv
@@ -78,7 +78,7 @@ def check(c):
 
 
 if __name__ == '__main__':
-    files = sys.argv[1:] or sorted(glob.glob('certificates/*/*.json'))
+    files = sys.argv[1:] or sorted(glob.glob('packings/*/n*/*.json'))
     bad = 0
     for f in files:
         c = json.load(open(f)); err = check(c)
