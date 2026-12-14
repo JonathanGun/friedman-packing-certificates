@@ -1,10 +1,8 @@
 # Friedman packing certificates
 
-Proven upper bounds for packings of regular polygons and circles in regular polygons and circles, the problems on
-[Erich Friedman's Packing Center](https://erich-friedman.github.io/packing/). Each certificate gives an arrangement and
-`check.py` proves, with interval arithmetic, that it fits. Every packing here was below Friedman's published value on the day
-it was submitted to him ([submissions](SUBMISSIONS.md)). Records move on: his page and [PolyPack](https://polypack.fly.dev)
-have the current best. A certificate stays true either way, as an upper bound, so older ones are kept as history.
+Our submissions to [Erich Friedman's Packing Center](https://erich-friedman.github.io/packing/): pack n polygons inside a
+polygon container as small as possible. Each packing comes with a certificate that `check.py` verifies.
+Dates and notes are in [SUBMISSIONS.md](SUBMISSIONS.md).
 
 73 problems on 22 pages, 73 certificates.
 

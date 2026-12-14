@@ -9,13 +9,13 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jonathangun.github.io/friedman-packing-certificates/">
 <meta property="og:title" content="Polygons in polygons: certified packings for Erich Friedman's Packing Center">
-<meta property="og:description" content="73 packings of circles and regular polygons in circles and regular polygons, each smaller than the value on Erich Friedman's Packing Center when submitted, with interval-arithmetic certificates and a checker.">
+<meta property="og:description" content="Our submissions to Erich Friedman's Packing Center: pack n polygons inside a polygon container as small as possible.">
 <meta property="og:image" content="https://jonathangun.github.io/friedman-packing-certificates/packings/octinoct/n48/2026-12-14-friedman.png">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#151515">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Polygons in polygons: certified packings for Erich Friedman's Packing Center", "description": "73 packings of circles and regular polygons in circles and regular polygons, each smaller than the value on Erich Friedman's Packing Center when submitted, with interval-arithmetic certificates and a checker.", "url": "https://jonathangun.github.io/friedman-packing-certificates/", "creator": {"@type": "Person", "name": "Jonathan Yudi Gunawan", "url": "https://jonathangun.github.io/"}, "isAccessibleForFree": true, "distribution": {"@type": "DataDownload", "contentUrl": "https://github.com/JonathanGun/friedman-packing-certificates", "encodingFormat": "application/json"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Polygons in polygons: certified packings for Erich Friedman's Packing Center", "description": "Our submissions to Erich Friedman's Packing Center: pack n polygons inside a polygon container as small as possible.", "url": "https://jonathangun.github.io/friedman-packing-certificates/", "creator": {"@type": "Person", "name": "Jonathan Yudi Gunawan", "url": "https://jonathangun.github.io/"}, "isAccessibleForFree": true, "distribution": {"@type": "DataDownload", "contentUrl": "https://github.com/JonathanGun/friedman-packing-certificates", "encodingFormat": "application/json"}}</script>
 <title>Polygons in polygons: certified packings for Erich Friedman's Packing Center</title>
-<meta name="description" content="73 packings of circles and regular polygons in circles and regular polygons, each smaller than the value on Erich Friedman's Packing Center when submitted, with interval-arithmetic certificates and a checker.">
+<meta name="description" content="Our submissions to Erich Friedman's Packing Center: pack n polygons inside a polygon container as small as possible.">
 <style>
   :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; }
   @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; } }
@@ -50,18 +50,8 @@
 <main>
   <a class="back" href="https://jonathangun.github.io/">← Jonathan Yudi Gunawan</a>
   <h1>Polygons in polygons</h1>
-  <p class="lede">How small can a triangle, square, pentagon, hexagon, octagon or circle be and still hold n copies of another one?
-    <a href="https://erich-friedman.github.io/packing/">Erich Friedman's Packing Center</a> keeps the best known answers.
-    These packings were each smaller than his value on the day we sent them to him, and each comes with a certificate that a short
-    script checks in exact interval arithmetic. Most were found on <a href="https://polypack.fly.dev">PolyPack</a>.</p>
-  <div class="stats">
-    <div><b>73</b><span>packings</span></div>
-    <div><b>22</b><span>of Friedman's pages</span></div>
-    <div><b>2026-12-14</b><span>last sent to Friedman</span></div>
-  </div>
-  <p class="note">Records move on: Friedman's page and PolyPack have the current best. A certificate stays true either way, as an upper bound,
-    so every packing here is kept with the date it was sent. Click a picture for its contact map; the numbers are our proven size
-    and Friedman's value then.</p>
+  <p class="lede">Our submissions to <a href="https://erich-friedman.github.io/packing/">Erich Friedman's Packing Center</a>:
+    pack n polygons inside a polygon container as small as possible.</p>
 <h2>Circles in a hexagon <a href="https://erich-friedman.github.io/packing/cirinhex/">Friedman's page</a></h2>
 <div class="grid">
 <figure><a href="packings/cirinhex/n22/2026-12-14-contacts.png"><img src="packings/cirinhex/n22/2026-12-14-friedman.png" width="234" height="234" loading="lazy" alt="22 circles in a hexagon"></a><figcaption>n = 22 <a class="j" href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/packings/cirinhex/n22/2026-12-14.json">json</a><span>2.97587490 &lt; 2.975875+</span><span>1.0e-07 smaller</span></figcaption></figure>
@@ -205,9 +195,7 @@
   <pre>git clone https://github.com/JonathanGun/friedman-packing-certificates
 pip install mpmath
 python check.py</pre>
-  <p class="note">check.py reads every number as an exact decimal and checks, in 160-bit interval arithmetic, that each piece lies in the
-    container and no two overlap. Sizes are for pieces of side 1 (circles of radius 1/2); a circle container gives its radius.
-    Written with Claude.</p>
+  <p class="note">Pieces have side 1, circles diameter 1. For a circle container the size is its radius.</p>
   <footer><a href="https://github.com/JonathanGun/friedman-packing-certificates">Repository</a><a href="https://github.com/JonathanGun/friedman-packing-certificates/blob/main/SUBMISSIONS.md">Submissions</a><a href="https://erich-friedman.github.io/packing/">Packing Center</a><a href="https://jonathangun.github.io/">Other projects</a></footer>
 </main>
 </body>
