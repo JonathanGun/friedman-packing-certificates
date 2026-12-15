@@ -1,0 +1,368 @@
+{
+ "cirinhex/22": {
+  "status": "tie",
+  "now": "2.97587+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "hexincir/29": {
+  "status": "tie",
+  "now": "5.51356+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "hexincir/43": {
+  "status": "tie",
+  "now": "6.61752+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "hexincir/47": {
+  "status": "tie",
+  "now": "6.91030+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "hexincir/49": {
+  "status": "tie",
+  "now": "7.04205+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "hexinhex/29": {
+  "status": "tie",
+  "now": "5.99893+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "hexinhex/50": {
+  "status": "tie",
+  "now": "7.71829+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "hexinoct/37": {
+  "status": "tie",
+  "now": "4.96713+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "hexinoct/39": {
+  "status": "credited",
+  "now": "5.06730+",
+  "credit": "Found by Jonathan Gunawan in December 2026."
+ },
+ "hexinsqu/36": {
+  "status": "behind",
+  "now": "10.76239+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "hexinsqu/46": {
+  "status": "behind",
+  "now": "12.03698+",
+  "credit": "Found by Yanis Gomes in October 2026."
+ },
+ "hexinsqu/49": {
+  "status": "tie",
+  "now": "12.34678+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "hexintri/47": {
+  "status": "tie",
+  "now": "18.41701+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "octincir/43": {
+  "status": "tie",
+  "now": "9.18674+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "octincir/45": {
+  "status": "behind",
+  "now": "9.35034+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "octincir/46": {
+  "status": "credited",
+  "now": "9.46835+",
+  "credit": "Found by Jonathan Gunawan in December 2026."
+ },
+ "octincir/47": {
+  "status": "tie",
+  "now": "9.56009+",
+  "credit": "Found by Yanis Gomes in October 2026."
+ },
+ "octincir/50": {
+  "status": "credited",
+  "now": "9.79681+",
+  "credit": "Found by Jonathan Gunawan in December 2026."
+ },
+ "octinhex/28": {
+  "status": "tie",
+  "now": "8.14117+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "octinhex/31": {
+  "status": "tie",
+  "now": "8.55447+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "octinhex/32": {
+  "status": "tie",
+  "now": "8.63668+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "octinhex/34": {
+  "status": "tie",
+  "now": "8.79337+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "octinhex/39": {
+  "status": "behind",
+  "now": "9.50159+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "octinhex/44": {
+  "status": "tie",
+  "now": "9.99692+",
+  "credit": "Found by Yanis Gomes in October 2026."
+ },
+ "octinhex/45": {
+  "status": "tie",
+  "now": "10.18730+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "octinhex/47": {
+  "status": "tie",
+  "now": "10.32723+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "octinhex/50": {
+  "status": "credited",
+  "now": "10.66656+",
+  "credit": "Found by Jonathan Gunawan in December 2026."
+ },
+ "octinoct/34": {
+  "status": "tie",
+  "now": "6.56751+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "octinoct/48": {
+  "status": "tie",
+  "now": "7.72461+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "octinpen/28": {
+  "status": "tie",
+  "now": "9.97085+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "octinpen/36": {
+  "status": "tie",
+  "now": "11.28692+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "octinpen/37": {
+  "status": "tie",
+  "now": "11.42683+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "octinpen/45": {
+  "status": "tie",
+  "now": "12.50697+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "octinpen/46": {
+  "status": "credited",
+  "now": "12.65037+",
+  "credit": "Found by Jonathan Gunawan in December 2026."
+ },
+ "octinpen/47": {
+  "status": "tie",
+  "now": "12.76142+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "octinsqu/31": {
+  "status": "tie",
+  "now": "13.73322+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "octinsqu/38": {
+  "status": "tie",
+  "now": "15.10711+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "octinsqu/39": {
+  "status": "tie",
+  "now": "15.20117+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "octinsqu/45": {
+  "status": "tie",
+  "now": "16.38334+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "octinsqu/46": {
+  "status": "tie",
+  "now": "16.47424+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "octintri/18": {
+  "status": "tie",
+  "now": "16.40910+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "octintri/29": {
+  "status": "credited",
+  "now": "20.42576+",
+  "credit": "Found by Jonathan Gunawan in December 2026."
+ },
+ "octintri/36": {
+  "status": "credited",
+  "now": "21.77462+",
+  "credit": "Found by Jonathan Gunawan in December 2026."
+ },
+ "octintri/38": {
+  "status": "behind",
+  "now": "23.17428+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "octintri/40": {
+  "status": "credited",
+  "now": "23.55970+",
+  "credit": "Found by Jonathan Gunawan in December 2026."
+ },
+ "octintri/46": {
+  "status": "tie",
+  "now": "25.28171+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "octintri/50": {
+  "status": "credited",
+  "now": "26.14210+",
+  "credit": "Found by Jonathan Gunawan in December 2026."
+ },
+ "penincir/47": {
+  "status": "credited",
+  "now": "5.67785+",
+  "credit": "Found by Jonathan Gunawan in December 2026."
+ },
+ "peninsqu/40": {
+  "status": "tie",
+  "now": "9.27374+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "peninsqu/42": {
+  "status": "tie",
+  "now": "9.50318+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "peninsqu/44": {
+  "status": "tie",
+  "now": "9.76065+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "peninsqu/45": {
+  "status": "tie",
+  "now": "9.85101+",
+  "credit": "Found by Joshua Wolk in September 2026."
+ },
+ "penintri/26": {
+  "status": "tie",
+  "now": "11.45495+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "penintri/41": {
+  "status": "tie",
+  "now": "14.23797+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "penintri/42": {
+  "status": "behind",
+  "now": "14.37304+",
+  "credit": "Found by Yanis Gomes in October 2026."
+ },
+ "penintri/43": {
+  "status": "tie",
+  "now": "14.47897+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "penintri/50": {
+  "status": "tie",
+  "now": "15.66031+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "squinhex/41": {
+  "status": "tie",
+  "now": "4.35409+",
+  "credit": "Found by Michal Krpata in October 2026."
+ },
+ "squinhex/45": {
+  "status": "behind",
+  "now": "4.52942+",
+  "credit": "Found by Michal Krpata in October 2026."
+ },
+ "squinhex/50": {
+  "status": "tie",
+  "now": "4.70585+",
+  "credit": "Found by Yanis Gomes in October 2026."
+ },
+ "squinoct/36": {
+  "status": "credited",
+  "now": "2.92802+",
+  "credit": "Found by Jonathan Gunawan in December 2026."
+ },
+ "squinoct/38": {
+  "status": "credited",
+  "now": "3.02032+",
+  "credit": "Found by Jonathan Gunawan in December 2026."
+ },
+ "squinpen/39": {
+  "status": "credited",
+  "now": "5.13561+",
+  "credit": "Found by Jonathan Gunawan in December 2026."
+ },
+ "squinpen/44": {
+  "status": "credited",
+  "now": "5.43731+",
+  "credit": "Found by Jonathan Gunawan in December 2026."
+ },
+ "squinpen/46": {
+  "status": "credited",
+  "now": "5.55721+",
+  "credit": "Found by Jonathan Gunawan in December 2026."
+ },
+ "squintri/44": {
+  "status": "credited",
+  "now": "10.88705+",
+  "credit": "Found by Jonathan Gunawan in December 2026."
+ },
+ "triinoct/43": {
+  "status": "tie",
+  "now": "2.09506+",
+  "credit": "Found by Yanis Gomes in October 2026."
+ },
+ "triinoct/45": {
+  "status": "behind",
+  "now": "2.13826+",
+  "credit": "Found by Yanis Gomes in October 2026."
+ },
+ "triinoct/46": {
+  "status": "behind",
+  "now": "2.14996+",
+  "credit": "Found by Yanis Gomes in October 2026."
+ },
+ "triinoct/47": {
+  "status": "tie",
+  "now": "2.17778+",
+  "credit": "Found by Yanis Gomes in October 2026."
+ },
+ "triinoct/50": {
+  "status": "tie",
+  "now": "2.25143+",
+  "credit": "Found by Yanis Gomes in October 2026."
+ },
+ "triinpen/43": {
+  "status": "credited",
+  "now": "3.46375+",
+  "credit": "Found by Jonathan Gunawan in December 2026."
+ },
+ "triintri/50": {
+  "status": "tie",
+  "now": "7.31972+",
+  "credit": "Found by Beppe Björkland in October 2026."
+ },
+ "_as_of": "2026-12-15"
+}
